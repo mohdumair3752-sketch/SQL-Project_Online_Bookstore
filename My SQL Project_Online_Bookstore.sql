@@ -1,3 +1,4 @@
+create database online_bookstore;
 drop table if exists books;
 create table books(Book_ID serial primary key,
 Title varchar (100),
@@ -205,6 +206,7 @@ b.stock- coalesce (sum (o.quantity),0) as remaining_quantity
 from books b 
 left join orders o on b.book_id=o.book_id
 group by b.book_id;
+
 
 
 
